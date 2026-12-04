@@ -3,7 +3,7 @@ import { shouldPlayIntro, markIntroCompleted } from './services/intro.service.js
 import { getCurrentUser } from './services/auth.service.js';
 import { resetMemberIntro } from './services/storage.service.js';
 
-// Initialize the premium loading screen
+// Initialize loading screen
 export function initLoadingScreen() {
   const screen = document.getElementById('loading-screen');
   if (!screen) return;
@@ -13,10 +13,10 @@ export function initLoadingScreen() {
     screen.classList.add('hidden');
   };
 
-  // Fallback: force hide after 3 seconds
+  // Fallback: force hide after 1,5 seconds
   setTimeout(() => {
     screen.classList.add('hidden');
-  }, 3000);
+  }, 1500);
 }
 
 // Run intro welcome animation then reveal main content
@@ -35,14 +35,12 @@ export function initIntro() {
   }
 
   // Show intro welcome text
-  // 0ms start -> 300ms SVG start -> 3100ms SVG finish -> 400ms HOLD -> 3500ms fade-out start -> 4000ms interactive
   const introDuration = 3500;
 
   intro.style.opacity = '1';
   main.style.opacity = '0';
 
   setTimeout(() => {
-    // Fade out intro (500ms transition)
     intro.style.transition = 'opacity 0.5s ease';
     intro.style.opacity = '0';
 
@@ -69,9 +67,7 @@ function hideIntro(intro, main, navbar, animate) {
   }
 }
 
-/**
- * Reset intro on logo click (for members testing intro reset)
- */
+// Reset intro 
 export function bindLogoReset() {
   const logo = qs('#nav-logo-link');
   if (!logo) return;
@@ -84,9 +80,7 @@ export function bindLogoReset() {
   });
 }
 
-/**
- * Navbar scroll visual adjustments
- */
+// Navbar scroll animation
 export function initNavbar() {
   const navbar = qs('#navbar');
   if (!navbar) return;
@@ -101,9 +95,7 @@ export function initNavbar() {
   update();
 }
 
-/**
- * Mobile hamburger overlay navigation
- */
+// Mobile hamburger overlay 
 export function initMobileMenu() {
   const hamburger = qs('#hamburger');
   const mobileMenu = qs('#mobile-menu');
